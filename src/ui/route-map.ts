@@ -121,7 +121,7 @@ export class RouteMap {
   show(r: RouteInfo | null) {
     const same = this.route?.id === r?.id; this.route = r; if (!same) { this.track = null; this.spots = []; this.at = null; this.free = false; }
     this.whole.hidden = !r; this.box.classList.toggle('zoomed', !!r); this.count();
-    this.hint.textContent = !r ? '달릴 길을 누르세요. 점선은 아직 만드는 중입니다.' : r.section ? '출발할 자리를 누르세요. 빨간 점은 인증센터입니다.' : '이 길은 아직 만드는 중입니다.';
+    this.hint.textContent = !r ? '달릴 길을 누르세요. 점선은 만들지 않은 구간입니다.' : r.section ? '출발할 자리를 누르세요. 빨간 점은 인증센터입니다.' : '이 길은 만들지 않았습니다.';
     this.lines(); if (!same || !this.moving) this.go(!same);
   }
   /** 노선 자료가 오면 정확한 선과 지점을 건다 */
@@ -208,7 +208,7 @@ export class RouteMap {
       const half = upTo(l, 0.5), [x, y] = this.px(half[half.length - 2], half[half.length - 1]), n = this.live[id], live = n ? `${n}명${this.strips ? '' : ' 달리는 중'}` : '', w = Math.max(this.width(name, '700 17px'), this.width(sub, '500 13px') + (live ? 8 + this.width(live, '700 13px') : 0));
       const tx = Math.max(side === 'end' ? w + 10 : 8, Math.min(this.size.w - (side === 'end' ? 8 : w + 10), x + dx)); rows.push({ x, y, tx, ty: y + dy, w, side, id, name, sub, live });
     };
-    put('', COMING.name, '만드는 중', COMING.line, [44, 0, 'start']);
+    put('', COMING.name, '미완성', COMING.line, [44, 0, 'start']);
     for (const r of ROUTES) put(r.id, short(r), `${r.ready ?? r.km}km`, r.line, NAMES[r.id] ?? [44, 0, 'start']);
     // 같은 쪽의 이름은 위아래로 벌려 겹치지 않게 한다. 가장 가까운 두 이름부터 반씩 민다
     for (let n = 0; n < 40; n++) for (const side of ['start', 'end']) { const l = rows.filter((q) => q.side === side).sort((a, b) => a.ty - b.ty); for (let i = 1; i < l.length; i++) { const lack = (this.strips ? 46 : 49) - (l[i].ty - l[i - 1].ty); if (lack > 0) { l[i].ty += lack / 2; l[i - 1].ty -= lack / 2; } } }

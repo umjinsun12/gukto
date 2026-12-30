@@ -24,7 +24,7 @@ export class Menu {
     root.querySelector('.m-routes')!.append(...ROUTES.map((r) => {
       const b = el('button'); b.type = 'button'; b.dataset.id = r.id; if (r.section) b.dataset.section = r.section;
       b.append(el('b', '', r.name), el('span', 'm-km', `${r.km}km`), el('span', 'm-ends', r.about ?? `${r.from} → ${r.to}`), el('span', 'm-sub', `${rideTime(r.km)}, 인증센터 ${r.certs}곳`));
-      if (!r.section) b.append(el('em', '', '3D 준비 중')); else if (r.part) b.append(el('em', '', '일부 구간')); else if (r.matched) b.append(el('em', '', r.matched));
+      if (!r.section) b.append(el('em', '', '3D 없음')); else if (r.part) b.append(el('em', '', '일부 구간')); else if (r.matched) b.append(el('em', '', r.matched));
       b.addEventListener('click', () => this.pick(r.id, true));
       return b;
     }));
@@ -92,7 +92,7 @@ export class Menu {
     const top = el('header'); top.append(...this.head(r.name), el('p', 'm-ends', `${r.about ? `${r.about}. ` : ''}${r.from}에서 ${r.to}까지`)); const about = el('div', 'm-about'); about.append(facts, el('p', 'm-basis', `시속 15km로 쉬지 않고 달릴 때의 시간입니다.${r.aside ? ` ${r.aside} 인증센터는 갈래길에 따로 있습니다.` : ''}`));
     const nodes: Node[] = [top, about];
     this.from = undefined; this.choose = () => {};
-    if (r.section) nodes.push(...this.starter(r, r.section)); else nodes.push(el('p', 'm-note', '3D 길은 준비 중입니다. 가이드는 지금 볼 수 있습니다.'));
+    if (r.section) nodes.push(...this.starter(r, r.section)); else nodes.push(el('p', 'm-note', '3D 길은 만들지 않았습니다. 가이드는 볼 수 있습니다.'));
     nodes.push(this.guide(r.guide, r.id, renderGuide));
     this.detail.replaceChildren(...nodes);
   }

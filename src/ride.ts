@@ -185,7 +185,7 @@ export class Ride {
   /** 노선의 끝이나 시작에 닿았다. 이어 갈 노선이 있으면 알림 뒤에 세기 시작한다 */
   private arrive(auto: boolean) {
     const o = this.on!, { dir } = o.ride, r = routeOf(o.def.id), name = r ? shortName(r) : '', still = () => this.on === o;
-    if (o.course.short && dir > 0) { this.hud.toastNext(`여기까지 만들었습니다.${name ? ` ${name}의 나머지는 만드는 중입니다` : ''}`, 5000, still); return; }
+    if (o.course.short && dir > 0) { this.hud.toastNext(`여기까지 만들었습니다.${name ? ` ${name}의 나머지는 만들지 않았습니다` : ''}`, 5000, still); return; }
     this.hud.toastNext(name ? `${name} ${dir > 0 ? '끝' : '시작점'}에 도착했습니다` : '구간 끝에 도착했습니다', 2400, still);
     const n = nextRoute(o.def.id, dir); if (!n) return;
     this.handover = new Handover(auto); this.hud.autoNext = auto;
@@ -223,7 +223,7 @@ export class Ride {
 
   private stepHandover(dt: number) {
     const h = this.handover!, n = this.next; if (!n) { this.stopHere(); return; }
-    if (n.blocked) { this.stopHere(); this.hud.toastNext(`${n.name}은 이쪽 끝까지 아직 만들지 않아 여기서 멈춥니다`, 5000, () => true); return; }
+    if (n.blocked) { this.stopHere(); this.hud.toastNext(`${n.name}은 이쪽 끝까지 만들지 않아 여기서 멈춥니다`, 5000, () => true); return; }
     if (h.update(dt, this.hud.telling) && h.phase === 'count') this.panel.show(n.name);
     if (h.phase === 'count') this.panel.draw(h); else if (h.phase === 'go') void this.pass();
   }

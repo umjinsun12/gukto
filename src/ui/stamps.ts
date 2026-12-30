@@ -76,7 +76,7 @@ function sheet(list: StampList, r: StampRoute, got: Got) {
   s.append(h);
   if (n === r.stamps.length) s.append(el('p', 's-done', `도장을 모두 모았습니다. ${day(Math.max(...r.stamps.map((id) => got[id])))}`));
   else s.append(el('p', 's-left', n ? `${n}개를 받았고 ${r.stamps.length - n}개가 남았습니다.` : `아직 받은 도장이 없습니다. 인증센터 ${r.stamps.length}곳에 도착하면 찍힙니다.`));
-  if (!info?.section) s.append(el('p', 's-soon', '이 노선의 3D 길은 준비 중입니다.')); else if (info.part) s.append(el('p', 's-soon', `지금은 ${info.part}만 달릴 수 있습니다.`));
+  if (!info?.section) s.append(el('p', 's-soon', '이 노선의 3D 길은 만들지 않았습니다.')); else if (info.part) s.append(el('p', 's-soon', `지금은 ${info.part}만 달릴 수 있습니다.`));
   const ul = el('ul');
   for (const id of r.stamps) {
     const d = list.stamps[id], li = el('li');
