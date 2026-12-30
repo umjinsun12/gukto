@@ -1,0 +1,10 @@
+{
+  "name": "gukto-together",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.mjs",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node --max-old-space-size=128 main.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}

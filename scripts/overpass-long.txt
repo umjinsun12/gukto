@@ -1,0 +1,2 @@
+[out:json][timeout:170][bbox:남,서,북,동];
+(way[highway];way[building];nwr[natural~"water|wetland|wood|scrub|grassland|peak|coastline"];nwr[landuse];nwr[leisure];way[railway];node[railway~"station|subway_entrance"];way[waterway];nwr[man_made];nwr[tourism];nwr[amenity~"toilets|bicycle_parking|shelter|bench|drinking_water|cafe|bicycle_repair_station|bicycle_rental|parking|ferry_terminal"];nwr[historic];way[barrier];node[barrier];nwr[power];node[highway];nwr[lock];nwr[information];nwr[shop~"bicycle|convenience"];);out body geom;

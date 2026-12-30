@@ -1,0 +1,8 @@
+{
+ "source": "Copernicus Sentinel-2 L2A",
+ "scene": "S2C_52SCG_20250710_0_L2A",
+ "date": "2025-07-10",
+ "blend": "기존 능내역~양수역 노선에서 350~1300m 사이는 2025-11-12 영상과 섞음",
+ "resolution": 10,
+ "credit": "Contains modified Copernicus Sentinel data 2025"
+}

@@ -1,0 +1,54 @@
+/* 같이 달리기 단추와 창. 단추는 작은 지도 바로 아래에 둔다. 기기가 어두운 모드여도 바탕과 글자를 스스로 정한 밝은 색 그대로 쓴다 */
+#btn-together { position: absolute; right: 0; top: calc(100% + 8px); display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px 0 10px; border-radius: 8px; border: 2px solid var(--blue); background: var(--paper); color: var(--ink); color-scheme: only light; box-shadow: 0 1px 6px rgba(16,32,46,.35); font-size: 15px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; } #btn-together:hover, #btn-together[aria-expanded=true] { background: #fff; border-color: var(--blue-deep); }
+#btn-together svg { width: 22px; height: 22px; flex: none; fill: var(--blue); } #btn-together .tg-n { padding-left: 8px; border-left: 1px solid #a9b4ba; font-size: 14px; font-weight: 600; line-height: 18px; } #btn-together .tg-n:empty { display: none; }
+#btn-together .tg-new { position: absolute; right: -7px; top: -9px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: #c4262f; color: #fff; border: 2px solid #fff; font-style: normal; font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; letter-spacing: 0; } #btn-together .tg-new:empty { display: none; }
+/* 메뉴와 지점 설명은 채팅 단추 아래에서 연다 */
+@media (min-height: 481px) { #corner:has(#btn-together:not([hidden])) ~ :is(#menu, #card) { top: calc(212px + var(--safe-t)); max-height: calc(100dvh - 232px); overflow-y: auto; } }
+@media (max-width: 760px) and (min-height: 481px) { #corner:has(#btn-together:not([hidden])) ~ :is(#menu, #card) { top: calc(166px + var(--safe-t)); max-height: calc(100dvh - 178px); } #hud.tg-open #btn-together { visibility: hidden; } }
+
+#together { position: absolute; z-index: 2; left: calc(18px + var(--safe-l)); top: calc(18px + var(--safe-t)); width: 316px; max-height: calc(100dvh - var(--bar) - 166px); display: flex; flex-direction: column; padding: 4px 16px 14px; background: var(--paper); border-radius: 8px; font-size: 14px; color: var(--ink); color-scheme: only light; pointer-events: auto; }
+#together header { display: flex; align-items: center; min-height: 48px; flex: none; } #together h2 { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+#together header button { min-height: 44px; min-width: 44px; padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--blue-deep); } #together header button:last-child { margin-right: -6px; }
+.tg-run { display: flex; flex-direction: column; min-height: 0; } .tg-first, .tg-set { overflow-y: auto; touch-action: pan-y; }
+.tg-none { color: var(--mute); padding: 2px 0 8px; }
+.tg-people { list-style: none; padding: 0; max-height: 108px; overflow-y: auto; touch-action: pan-y; flex: none; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.tg-people li { display: flex; align-items: center; justify-content: space-between; } .tg-people button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0; } .tg-people i { width: 11px; height: 11px; border-radius: 50%; } .tg-people b { font-weight: 600; } .tg-people span { color: var(--mute); font-variant-numeric: tabular-nums; }
+.tg-log { list-style: none; padding: 0; flex: 1 1 auto; min-height: 44px; overflow-y: auto; touch-action: pan-y; position: relative; overscroll-behavior: contain; user-select: text; -webkit-user-select: text; }
+.tg-log li { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 0 7px; padding: 5px 0; } .tg-log b, .tg-who { font-weight: 700; font-size: 13px; color: color-mix(in srgb, var(--who) 72%, #000); padding: 0; text-align: left; } .tg-log small, .tg-log time { font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; } .tg-log time { justify-self: end; }
+.tg-log p { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; word-break: normal; }
+/* 칸보다 긴 새 글: 이름 바로 뒤에 글을 잇는다 */
+.tg-log .tight { display: block; padding: 2px 0; } .tg-log .tight :is(small, time) { display: none; } .tg-log .tight p { display: inline; margin-left: 6px; font-size: 14px; line-height: 19px; }
+.tg-out { list-style: none; padding: 6px 0 0; margin-top: 4px; max-height: 96px; overflow-y: auto; touch-action: pan-y; flex: none; border-top: 1px solid var(--line); } .tg-out li { display: flex; align-items: center; gap: 10px; min-height: 26px; } .tg-out p { flex: 1; min-width: 0; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tg-out small { flex: none; font-size: 12px; color: var(--mute); } .tg-out .tg-plain { flex: none; font-size: 13px; }
+.tg-note { font-size: 13px; font-weight: 600; color: #8a4b00; } .tg-note:empty { display: none; }
+.tg-run > .tg-note { padding-top: 6px; } .tg-run form { display: flex; gap: 8px; margin-top: 10px; flex: none; }
+#together input { font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); -webkit-text-fill-color: currentColor; caret-color: var(--ink); background: #fff; border: 1px solid #a9b4ba; border-radius: 6px; padding: 0 11px; min-width: 0; width: 100%; height: 44px; user-select: text; -webkit-user-select: text; touch-action: manipulation; } #together input::placeholder { color: var(--mute); -webkit-text-fill-color: var(--mute); opacity: 1; }
+.tg-run form button, .tg-go { flex: none; min-height: 44px; padding: 0 16px; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600; } .tg-run form button:hover, .tg-go:hover { background: var(--blue-deep); }
+.tg-name label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; } .tg-name > div { display: flex; gap: 4px 12px; } .tg-name .tg-plain { flex: none; } .tg-say { margin: 9px 0 12px; line-height: 1.5; color: var(--mute); } .tg-name .tg-go { width: 100%; }
+.tg-plain { min-height: 44px; font-weight: 600; color: var(--blue-deep); padding: 0; } .tg-first > .tg-plain { width: 100%; margin-bottom: -8px; } .tg-set > .tg-plain { display: block; } .tg-set > .tg-say { margin: 0 0 6px; }
+.tg-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; border-top: 1px solid var(--line); padding-top: 9px; margin-top: 6px; } .tg-ask p { flex: 1 0 100%; line-height: 1.45; }
+
+/* 길 위의 별명 */
+#tg-tags { position: fixed; inset: 0; pointer-events: none; overflow: hidden; } #tg-tags div { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 13px; font-weight: 600; color: #fff; background: rgba(22,40,58,.72); border-radius: 4px; padding: 2px 8px; transform-origin: 50% 100%; }
+
+#next { z-index: 3; }
+@media (min-width: 761px) and (min-height: 481px) { #hud.tg-open #toast { left: calc(50% + 100px); max-width: calc(100vw - 740px); } }
+@media (min-width: 761px) and (min-height: 481px) and (pointer: coarse) { #together { top: calc(104px + var(--safe-t)); max-height: calc(100dvh - var(--bar) - 210px); } }
+/* 휴대전화 세로: 위의 속도와 작은 지도 아래에서, 달리는 사람의 머리 위까지만 */
+@media (max-width: 760px) { #together { left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r)); width: auto; top: calc(116px + var(--safe-t)); max-height: calc(50dvh - 118px); } #together .tg-people { max-height: 36px; } #toast { z-index: 3; } }
+/* 휴대전화 가로: 속도 숫자 아래, 달리는 사람의 왼쪽 */
+@media (max-height: 480px) { #together { left: calc(16px + var(--safe-l)); right: auto; top: calc(82px + var(--safe-t)); width: min(354px, calc(50vw - 56px - var(--safe-l))); max-height: calc(100dvh - 82px - 98px - var(--safe-t) - var(--safe-b)); } #hud.tg-open #climb { visibility: hidden; } }
+/* 낮은 화면에서는 창 안을 촘촘하게 */
+@media (max-height: 480px), (max-width: 760px) and (max-height: 760px) {
+  #together { padding: 0 14px 10px; } #together header { min-height: 44px; } .tg-first { display: grid; grid-template-columns: 1fr auto; gap: 0 18px; } .tg-first .tg-name { display: contents; } .tg-first :is(label, .tg-name > div, .tg-say) { grid-column: 1 / -1; } .tg-first .tg-name label { margin-bottom: 2px; font-size: 12px; line-height: 16px; } .tg-first .tg-say { margin: 4px 0 6px; font-size: 13px; line-height: 18px; } .tg-first > .tg-plain { width: auto; margin: 0; }
+  /* 글 칸을 넓히려고 가장 가까운 한 사람만 제목 아래 한 줄로 둔다. 모두의 수는 제목에 있다 */
+  #together .tg-people, .tg-run > .tg-none:first-child { position: absolute; left: 14px; right: 116px; top: 22px; height: 22px; max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; font-size: 13px; line-height: 20px; } .tg-people li:not(:first-child) { display: none; } .tg-people li { gap: 8px; } .tg-people button { position: relative; min-height: 22px; min-width: 0; white-space: nowrap; } .tg-people button::after { content: ''; position: absolute; inset: -22px 0 0; } .tg-people span { flex: none; }
+  #together:has(> .tg-run:not([hidden]) > :is(.tg-people, .tg-none:first-child):not([hidden])) h2 { padding-bottom: 18px; font-size: 15px; line-height: 20px; }
+  .tg-log { min-height: 0; } .tg-out { max-height: 34px; } .tg-run form { margin-top: 6px; }
+}
+/* 자판이 올라온 동안. 화면에 남은 자리(visualViewport) 안에 창을 두고, 자판에 밀려 올라올 수 있는 조작 단추는 치운다. 자동 주행은 그대로 달린다 */
+@media (pointer: coarse) {
+  #hud.tg-typing :is(#drive, #stick, #course, #attribution) { visibility: hidden; } #hud.tg-typing #together { --low: calc(var(--vv-top, 0px) + var(--vv-h, 100dvh)); --top: max(calc(var(--vv-top, 0px) + 8px + var(--safe-t)), min(116px + var(--safe-t), var(--low) - 320px)); top: var(--top); max-height: calc(var(--low) - 8px - var(--top)); z-index: 4; }
+  #hud.tg-typing #together .tg-people { max-height: 72px; }
+}
+/* 가로에서 자판이 올라오면 남은 자리가 아주 낮다. 쓰는 동안 제목 줄을 접고 글과 입력칸만 둔다 */
+@media (pointer: coarse) and (max-height: 480px) { #hud.tg-typing #together:has(> .tg-run:not([hidden])) { --top: calc(var(--vv-top, 0px) + 4px + var(--safe-t)); max-height: calc(var(--low) - 4px - var(--top)); padding: 4px 10px 6px; } #hud.tg-typing #together > .tg-run { padding: 0; } #hud.tg-typing #together:has(> .tg-run:not([hidden])) header, #hud.tg-typing .tg-run > :is(.tg-people, .tg-none:first-child) { display: none; } }

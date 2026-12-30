@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf8">
+<!-- 실사 잎·풀 조각을 가지와 포기로 엮어, 카드용 그림으로 굽는다. scripts/assets/bake.mjs 가 연다. -->
+<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const S = 2048;
+const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true, antialias: false });
+const rt = new THREE.WebGLRenderTarget(S, S, { samples: 4 });
+rt.texture.colorSpace = THREE.SRGBColorSpace;
+const L = new THREE.TextureLoader(), cache = {};
+const tex = async (u) => { if (!cache[u]) { const t = await L.loadAsync('/src/' + u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.premultiplyAlpha = false; cache[u] = t; } return cache[u]; };
+const rng = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+// 색: tint 를 곱하고 hue 로 옮긴다. 뒤쪽 잎은 어둡게
+const mat = (map, o = {}) => new THREE.ShaderMaterial({
+  side: THREE.DoubleSide, uniforms: { map: { value: map }, m: { value: o.mix ?? new THREE.Color(1, 1, 1) }, k: { value: o.k ?? 0 }, g: { value: o.gain ?? 1 } },
+  vertexShader: `attribute vec4 tone; varying vec4 vT; varying vec2 vU; varying float vZ; varying vec3 vN; void main(){ vT = tone; vU = uv; vZ = position.z; vN = normal; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform sampler2D map; uniform vec3 m; uniform float k, g; varying vec4 vT; varying vec2 vU; varying float vZ; varying vec3 vN;
+    void main(){ vec4 c = texture2D(map, vU); if (c.a < 0.45) discard; float l = dot(c.rgb, vec3(.35,.5,.15));
+      vec3 q = mix(c.rgb, m * l * 2.6, k) * vT.rgb * g; vec3 n = normalize(vN); float f = 0.62 + 0.38 * abs(dot(n, normalize(vec3(-0.35, 0.65, 0.68))));
+      q *= f * mix(0.42, 1.05, smoothstep(-0.32, 0.24, vZ)); gl_FragColor = vec4(q, 1.0); #include <colorspace_fragment>
+    }`.replace('gl_FragColor = vec4(q, 1.0); #include', 'gl_FragColor = vec4(q, 1.0);\n#include'),
+});
+class Batch { constructor() { this.p = []; this.n = []; this.u = []; this.c = []; this.i = []; }
+  strip(rows, tone) { // rows: [{a,b,ua,ub,n}]
+    const b0 = this.p.length / 3; for (const r of rows) for (const [p, u] of [[r.a, r.ua], [r.b, r.ub]]) { this.p.push(p.x, p.y, p.z); this.u.push(u[0], u[1]); this.n.push(r.n.x, r.n.y, r.n.z); this.c.push(...tone); }
+    for (let i = 0; i < rows.length - 1; i++) { const a = b0 + i * 2; this.i.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+  mesh(m) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setAttribute('tone', new THREE.Float32BufferAttribute(this.c, 4)); g.setIndex(this.i); return new THREE.Mesh(g, m); } }
+/** 뿌리(root)에서 dir 로 뻗는 조각. rect=[x0,y0,x1,y1] (아래→위가 자라는 방향) */
+function piece(b, root, dir, up, len, rect, tone, bend = 0, segs = 5, wide = 1, curl = V(0, -1, 0)) {
+  const w = len * ((rect[2] - rect[0]) / (rect[3] - rect[1])) * 0.5 * wide, d = dir.clone().normalize(), p = root.clone(), rows = [];
+  for (let i = 0; i <= segs; i++) { const t = i / segs; const side = V(0, 0, 0).crossVectors(d, up).normalize(), n = V(0, 0, 0).crossVectors(side, d).normalize();
+    rows.push({ a: p.clone().addScaledVector(side, -w), b: p.clone().addScaledVector(side, w), ua: [rect[0], rect[1] + (rect[3] - rect[1]) * t], ub: [rect[2], rect[1] + (rect[3] - rect[1]) * t], n });
+    p.addScaledVector(d, len / segs); d.addScaledVector(curl, bend / segs).normalize(); }
+  b.strip(rows, tone); return p; }
+const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
+function twig(b, pts, r0, r1, tone) { for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], c = pts[i + 1], d = c.clone().sub(a).normalize(), s = V(-d.y, d.x, 0).normalize(), R = (t) => r0 + (r1 - r0) * t, t0 = i / (pts.length - 1), t1 = (i + 1) / (pts.length - 1);
+  b.strip([{ a: a.clone().addScaledVector(s, -R(t0)), b: a.clone().addScaledVector(s, R(t0)), ua: [0, 0], ub: [1, 0], n: V(.3, .6, .7) }, { a: c.clone().addScaledVector(s, -R(t1)), b: c.clone().addScaledVector(s, R(t1)), ua: [0, 1], ub: [1, 1], n: V(.3, .6, .7) }], tone); } }
+
+// 잎 그림에서 잎 하나하나의 자리 (u0,v0,u1,v1), v는 위가 1
+const grid = (cols, rows, m = 0.0) => { const o = []; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) o.push([i / cols + m, j / rows + m, (i + 1) / cols - m, (j + 1) / rows - m]); return o; };
+const PX = (x0, y0, x1, y1) => [x0 / 512, 1 - y1 / 512, x1 / 512, 1 - y0 / 512];
+
+async function branch(scene, r, o) {
+  const map = await tex(o.leaf), leaves = new Batch(), wood = new Batch();
+  const make = (root, dir, len, depth) => {
+    const pts = [root.clone()], d = dir.clone().normalize(), n = 7;
+    for (let i = 1; i <= n; i++) { d.x += (r() - 0.5) * 0.24; d.z += (r() - 0.5) * 0.2; d.y += (o.droop ?? 0) * -0.12 + (r() - .5) * .12; d.normalize(); pts.push(pts[i - 1].clone().addScaledVector(d, len / n)); }
+    twig(wood, pts, depth ? 0.0035 : 0.007, 0.002, [0.13, 0.095, 0.07, 1]);
+    for (let i = depth ? 1 : 2; i <= n; i++) {
+      const p = pts[i], dd = pts[i].clone().sub(pts[i - 1]).normalize();
+      if (!depth || (depth < (o.depth ?? 2) && i % 2 === 0)) for (const s of [-1, 1]) if (r() < (o.fork ?? 0.9)) { const a = s * (0.55 + r() * 0.55); make(p, V(dd.x * Math.cos(a) - dd.y * Math.sin(a), dd.x * Math.sin(a) + dd.y * Math.cos(a), dd.z + (r() - 0.5) * 0.8), len * ((o.arm ?? 0.35) + 0.25 * r()) * (1 - i / n * 0.35), depth + 1); }
+      for (let k = 0; k < (o.per ?? 3); k++) { if (r() > (o.fill ?? 1)) continue;
+        const a = (r() - 0.5) * 3.4, ld = V(dd.x * Math.cos(a) - dd.y * Math.sin(a), dd.x * Math.sin(a) + dd.y * Math.cos(a) - (o.droop ?? .15), (r() - 0.5) * 1.0);
+        const c = o.tones[Math.floor(r() * o.tones.length)], j = 0.75 + r() * 0.5;
+        piece(leaves, p, ld, V((r() - .5) * 1.4, (r() - .5) * 1.4, 1), o.size * (0.65 + r() * 0.6), o.cells[Math.floor(r() * o.cells.length)], [c[0] * j, c[1] * j, c[2] * j, 1], (r() - 0.2) * 0.9, 3, o.wide ?? 1); }
+    } };
+  if (o.strands) for (let i = 0; i < o.strands; i++) make(V((r() - .5) * .75, .48 - r() * .15, (r() - .5) * .4), V((r() - .5) * .3, -1, 0), .55 + r() * .4, 5);
+  else make(V((r() - .5) * .06, -0.49), V((r() - .5) * .2, 1, 0), 0.8, 0);
+  scene.add(wood.mesh(mat(white)), leaves.mesh(mat(map, o)));
+}
+async function spray(scene, r, o) { // 침엽: 실사 잔가지를 큰 가지에 붙인다
+  const map = await tex(o.leaf), b = new Batch(), wood = new Batch();
+  const pts = [V(0, -0.49)], d = V((r() - .5) * .2, 1, 0); const n = 9;
+  for (let i = 1; i <= n; i++) { d.x += (r() - .5) * .1; d.normalize(); pts.push(pts[i - 1].clone().addScaledVector(d, 0.8 / n)); }
+  twig(wood, pts, 0.008, 0.003, [0.16, 0.11, 0.08, 1]);
+  for (let i = 1; i <= n; i++) for (const s of [-1, 1]) for (let k = 0; k < o.per; k++) {
+    const a = s * (0.35 + r() * 0.75), t = i / n, len = o.size * (1.15 - t * 0.55) * (0.75 + r() * 0.5), j = .7 + r() * .55, c = o.tones[Math.floor(r() * o.tones.length)];
+    piece(b, pts[i].clone().add(V(0, -r() * .06, (r() - .5) * .3)), V(Math.sin(a), Math.cos(a), (r() - .5) * .5), V((r() - .5) * .8, (r() - .5) * .8, 1), len, o.cells[Math.floor(r() * o.cells.length)], [c[0] * j, c[1] * j, c[2] * j, 1], (r() - .3) * .4, 3);
+  }
+  scene.add(wood.mesh(mat(white)), b.mesh(mat(map, o)));
+}
+async function tuft(scene, r, o) { // 풀포기: 화면 아래 가운데에서 부채꼴로
+  for (const part of o.parts) { const b = new Batch(), map = await tex(part.map);
+    for (let i = 0; i < part.n; i++) { const x = (r() + r() - 1) * (part.spread ?? .3), a = x * (part.fan ?? 1) + (r() - .5) * (part.jit ?? .5), c = part.tones[Math.floor(r() * part.tones.length)], j = .65 + r() * .6;
+      const len = part.len * (0.55 + r() * 0.6); piece(b, V(x, -0.5 - r() * .02, (r() - .5) * .5), V(Math.sin(a), Math.cos(a), (r() - .5) * .3), V((r() - .5) * 2, 0, 1), len, part.cells[Math.floor(r() * part.cells.length)], [c[0] * j, c[1] * j, c[2] * j, 1], (r() * (part.bend ?? .6)) , 8, part.wide ?? 1, V(Math.sign(a) * .8, -1, 0)); }
+    scene.add(b.mesh(mat(map, part))); } }
+
+async function fallen(scene, r, o) { const b = new Batch(), map = await tex(o.leaf); // 위에서 본 흩어진 낙엽
+  for (let i = 0; i < o.n; i++) { const a = r() * 6.28, q = Math.sqrt(r()) * .44, th = r() * 6.28, c = o.tones[Math.floor(r() * o.tones.length)], j = .7 + r() * .5; piece(b, V(Math.cos(th) * q, Math.sin(th) * q, r() * .3), V(Math.cos(a), Math.sin(a), 0), V((r() - .5) * .9, (r() - .5) * .9, 1), o.size * (.7 + r() * .5), o.cells[Math.floor(r() * o.cells.length)], [c[0] * j, c[1] * j, c[2] * j, 1], (r() - .5) * .8, 3); }
+  scene.add(b.mesh(mat(map, o))); }
+const G2 = [PX(20, 14, 82, 492), PX(74, 84, 154, 412), PX(182, 118, 210, 372), PX(236, 28, 316, 392), PX(338, 86, 380, 458), PX(464, 12, 502, 512), PX(404, 132, 436, 320)];
+const TURF = [PX(99, 379, 246, 464), PX(299, 387, 412, 443), PX(12, 445, 104, 513), PX(122, 452, 257, 513)];
+const FIR = [PX(97, 24, 220, 160), PX(334, 26, 481, 190), PX(156, 204, 331, 398), PX(325, 231, 489, 426)], FIRS = [PX(276, 50, 302, 118), PX(253, 133, 324, 205)];
+const PINE = [PX(18, 22, 113, 227)];
+const OAK = grid(4, 4), HAZEL = [PX(183, 19, 328, 243), PX(13, 21, 158, 232), PX(352, 28, 490, 242), PX(192, 275, 316, 478), PX(354, 279, 499, 483), PX(12, 288, 161, 476)];
+const W2 = [PX(144, 45, 237, 225), PX(266, 149, 348, 465), PX(397, 180, 483, 420), PX(171, 206, 243, 431), PX(339, 209, 433, 422)];
+const dry = [[.95, .86, .66], [.8, .7, .5], [1.05, .98, .8]], green = [[.95, .95, .55], [.8, .82, .5]], brown = [[.62, .46, .3], [.5, .37, .25]];
+window.TILES = {
+  oak0: [branch, 1, { leaf: 'LeafSet030.png', cells: OAK, size: .12, per: 1, fill: .19, depth: 3, arm: .48, tones: [[.82, .7, .6], [.62, .5, .42], [.95, .85, .7], [.72, .5, .4]] }],
+  oak1: [branch, 2, { leaf: 'LeafSet030.png', cells: OAK, size: .115, per: 1, fill: .19, depth: 3, arm: .48, tones: [[.7, .56, .48], [.55, .42, .36], [.85, .72, .6]] }],
+  oak2: [branch, 3, { leaf: 'LeafSet030.png', cells: OAK, size: .115, per: 1, fill: .14, depth: 3, arm: .5, tones: [[.6, .5, .42], [.75, .6, .5], [.48, .4, .34]] }],
+  gold0: [branch, 4, { leaf: 'LeafSet009.png', cells: HAZEL, size: .078, per: 2, fill: 0.15, depth: 3, arm: .5, k: .85, mix: new THREE.Color('#c98f2a'), tones: [[1, .92, .8], [.8, .75, .6], [1.05, .82, .6], [.75, .85, .6]] }],
+  gold1: [branch, 5, { leaf: 'LeafSet009.png', cells: HAZEL, size: .074, per: 2, fill: 0.13, depth: 3, arm: .5, k: .85, mix: new THREE.Color('#b8642c'), tones: [[1, .9, .8], [.8, .65, .6], [1.1, .95, .7]] }],
+  olive: [branch, 6, { leaf: 'LeafSet009.png', cells: HAZEL, size: .078, per: 2, fill: 0.17, depth: 3, arm: .5, k: .8, mix: new THREE.Color('#7d7a34'), tones: [[1, .95, .8], [.75, .8, .6], [1.1, .95, .6]] }],
+  willow: [branch, 7, { leaf: 'shrub_02.png', cells: W2, size: .085, per: 3, strands: 26, droop: .9, k: .55, mix: new THREE.Color('#a39a45'), gain: 1.3, tones: [[1, 1, .8], [.8, .85, .6], [1.1, 1, .7]] }],
+  bare: [branch, 8, { leaf: 'LeafSet030.png', cells: OAK, size: .1, per: 1, fill: .1, depth: 3, fork: .95, tones: [[.6, .45, .35]] }],
+  pine0: [spray, 9, { leaf: 'pine.png', cells: PINE, size: .4, per: 3, k: .35, mix: new THREE.Color('#5d7040'), tones: [[.95, 1, .8], [.75, .82, .65]] }],
+  pine1: [spray, 10, { leaf: 'pine.png', cells: PINE, size: .36, per: 4, k: .35, mix: new THREE.Color('#566b41'), tones: [[.85, .95, .75], [.7, .8, .66]] }],
+  fir0: [spray, 11, { leaf: 'fir.png', cells: FIR, size: .34, per: 2, k: .3, mix: new THREE.Color('#4c6340'), tones: [[1, 1, .9], [.8, .85, .7]] }],
+  larch: [spray, 12, { leaf: 'fir.png', cells: [...FIR, ...FIRS], size: .3, per: 2, k: .9, mix: new THREE.Color('#b57f34'), gain: 1.3, tones: [[1, .95, .8], [.85, .7, .55], [1.1, 1, .8]] }],
+  turf0: [tuft, 13, { parts: [{ map: 'g1dry.png', cells: TURF, n: 22, len: .34, spread: .42, fan: .3, jit: .3, bend: .1, tones: dry }, { map: 'g2dry.png', cells: G2, n: 26, len: .55, spread: .4, fan: 1, tones: dry, wide: .55 }] }],
+  turf1: [tuft, 14, { parts: [{ map: 'g1.png', cells: TURF, n: 16, len: .32, spread: .42, fan: .3, jit: .3, bend: .1, gain: 1.7, tones: green }, { map: 'g1dry.png', cells: TURF, n: 14, len: .34, spread: .42, fan: .3, jit: .3, bend: .1, tones: dry }, { map: 'g2.png', cells: G2, n: 14, len: .6, spread: .38, fan: 1, tones: green, wide: .5 }] }],
+  mid0: [tuft, 15, { parts: [{ map: 'g2dry.png', cells: G2, n: 60, len: .9, spread: .3, fan: 1.6, jit: .7, bend: 1.2, tones: [...dry, ...brown], wide: .5 }] }],
+  mid1: [tuft, 16, { parts: [{ map: 'g2dry.png', cells: G2, n: 34, len: .85, spread: .28, fan: 1.8, jit: .8, bend: 1.3, tones: [...dry, ...brown], wide: .5 }, { map: 'g2.png', gain: .62, cells: G2, n: 20, len: .8, spread: .28, fan: 1.6, jit: .7, bend: 1.2, tones: green, wide: .5 }] }],
+  silver: [tuft, 17, { parts: [{ map: 'g2dry.png', cells: G2, n: 58, len: .72, spread: .2, fan: 1.8, jit: .7, bend: 1.4, tones: [...dry, ...brown], wide: .28 }, { map: 'Foliage002.png', cells: grid(4, 1), n: 13, len: .92, spread: .16, fan: 1.1, jit: .4, bend: .35, wide: .8, k: .35, mix: new THREE.Color('#d8cdb8'), gain: 1.25, tones: [[1, .97, .9], [.85, .8, .72]] }] }],
+  reed: [tuft, 18, { parts: [{ map: 'g2dry.png', cells: G2, n: 52, len: .85, spread: .3, fan: .5, jit: .45, bend: .7, tones: [...dry, ...brown], wide: .26 }, { map: 'Foliage002.png', cells: grid(4, 1), n: 16, len: .96, spread: .3, fan: .3, jit: .2, bend: .3, k: .8, mix: new THREE.Color('#7b5f42'), tones: [[1, .95, .9], [.75, .7, .62]] }] }],
+  fall0: [fallen, 20, { leaf: 'LeafSet030.png', cells: OAK, n: 9, size: .16, tones: [[.8, .68, .55], [.6, .48, .4], [1, .9, .75]] }],
+  fall1: [fallen, 21, { leaf: 'LeafSet030.png', cells: OAK, n: 34, size: .15, tones: [[.7, .58, .48], [.5, .4, .33], [.95, .85, .7]] }],
+  brush: [branch, 19, { leaf: 'shrub_02.png', cells: W2, size: .1, per: 1, fill: .5, depth: 3, arm: .42, k: .8, mix: new THREE.Color('#8f6a3c'), tones: [[1, .9, .7], [.75, .65, .5], [1, 1, .6]] }],
+};
+window.bake = async (name) => {
+  const [f, seed, o] = window.TILES[name], scene = new THREE.Scene(), cam = f === tuft || f === fallen ? new THREE.OrthographicCamera(-.5, .5, .5, -.5, -5, 5) : new THREE.OrthographicCamera(-.6, .6, .7, -.5, -5, 5);
+  await f(scene, rng(seed), o);
+  renderer.setRenderTarget(rt); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, cam);
+  const a = new Uint8Array(S * S * 4); renderer.readRenderTargetPixels(rt, 0, 0, S, S, a);
+  let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768)); return btoa(s);
+};
+window.ready = true;
+</script>

@@ -1,0 +1,11 @@
+/* 다음 노선으로 이어 가기 전에 세는 판. 도착 알림(#toast)이 있던 하늘 쪽에 띄워 자전거와 아래 막대를 가리지 않는다 */
+#next { position: absolute; left: 50%; top: calc(22px + var(--safe-t)); transform: translateX(-50%); width: min(360px, calc(100vw - 32px)); pointer-events: auto; background: var(--paper); color: var(--ink); border-radius: 8px; padding: 16px 18px 18px; box-shadow: 0 3px 14px rgba(16,32,46,.35); }
+#next h2 { font-size: 19px; line-height: 1.35; font-weight: 700; } #next p { margin-top: 2px; font-size: 14.5px; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
+#next .left { height: 4px; margin-top: 12px; border-radius: 2px; background: var(--line); overflow: hidden; } #next .left i { display: block; height: 100%; background: var(--blue); transform-origin: left; }
+#next div:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+#next button { min-height: 46px; border-radius: 8px; font-size: 15px; font-weight: 700; background: #e6e7e1; } #next button:hover { background: #dcded7; } #next .go { background: var(--sun); } #next .go:hover { background: #ffc94d; }
+#next button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* 판이 떠 있는 동안에는 같은 자리에 뜨는 알림을 감춘다 */
+#hud:has(#next:not([hidden])) #toast { visibility: hidden; }
+@media (max-width: 760px) { #next { top: calc(116px + var(--safe-t)); } #hud:has(#menu:not([hidden])) #next, #hud:has(#card:not([hidden])) #next { visibility: hidden; } }
+@media (max-height: 480px) { #next { top: calc(10px + var(--safe-t)); padding: 10px 14px 12px; } #next .left { margin-top: 8px; } #next div:last-child { margin-top: 10px; } #next button { min-height: 44px; } }

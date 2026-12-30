@@ -1,0 +1,32 @@
+/* 휴대전화의 달리는 화면(세로, 가로). 자전거와 앞길을 가리지 않게 아래쪽 표시를 화면 높이의 4분의 1 안에 둔다.
+ * 아래에서부터 출처, 얇은 고도 그림과 막대, 글 한 줄, 단추 한 줄이다. 방향 동그라미는 직접 달릴 때만 나온다 */
+@media not all and ((pointer: coarse) or (max-width: 760px) or (max-height: 480px)) { #btn-speed { display: none; } }
+@media (pointer: coarse), (max-width: 760px), (max-height: 480px) {
+  #hud { --edge: 16px; --plot: 24px; --bar: calc(70px + var(--safe-b)); } #hud::after { height: calc(var(--bar) + 46px); }
+  #now { bottom: auto; top: calc(16px + var(--safe-t)); left: calc(18px + var(--safe-l)); } #climb { bottom: auto; top: calc(100% + 12px); }
+
+  #course { bottom: calc(17px + var(--safe-b)); font-size: 13.5px; } #course .head { display: flex; justify-content: space-between; gap: 12px; line-height: 19px; } #course .gone, #course .w, #course .gaps, #course .hi, #course .lo, #cert em, .marks span { display: none !important; }
+  #cert { flex: 0 1 auto; margin: 0; gap: 0 6px; order: 0 !important; } #cert b { overflow: hidden; text-overflow: ellipsis; } #cert span, #course .left { flex: none; } #course.back .left { order: 1; } #course .rail { height: calc(var(--plot) + 10px); } #course .pin { top: 0; }
+
+  #drive { left: auto; right: calc(var(--edge) + var(--safe-r)); bottom: calc(var(--bar) + 6px); display: grid; grid-template: "zoom zoom" "scale scale" "pace pace" "self fold" / 1fr auto; justify-items: end; gap: 0 8px; } #drive > :is(#pace, #scale, .zoom) { margin-bottom: 8px; }
+  #pace { grid-area: pace; } #scale { grid-area: scale; } #btn-auto { grid-area: self; padding: 0 13px; } #btn-speed { grid-area: fold; } #hud #drive .zoom { grid-area: zoom; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 14px; } #hud #drive .zoom::after { display: none; }
+  #drive:not(.open) :is(#pace, #scale, .zoom) { display: none; } #drive.open :is(#pace, #scale, .zoom) { background: rgba(22,40,58,.86); }
+  /* 이름을 숫자 위에 작게 얹어 폭을 줄인다 */
+  .step { position: relative; } .step span { position: absolute; left: 0; right: 0; top: 4px; padding: 0; text-align: center; font-size: 11px; line-height: 14px; pointer-events: none; } .step output { min-width: 50px; font-size: 14.5px; letter-spacing: -.03em; padding-top: 14px; line-height: 20px; }
+  #btn-speed { height: 44px; padding: 0 12px; border-radius: 8px; background: rgba(22,40,58,.62); font-size: 14px; font-weight: 600; white-space: nowrap; } #btn-speed b { margin-left: 5px; font-weight: 700; } #btn-speed[aria-expanded=true] { background: rgba(22,40,58,.86); }
+
+  #stick { left: calc(12px + var(--safe-l)); bottom: calc(var(--bar) + 1px); width: 88px; height: 88px; } #stick i { width: 38px; height: 38px; margin: -19px; }
+  /* 자동 주행 중에는 방향 동그라미를 치운다 */
+  #hud:has(#btn-auto[aria-pressed=true]) #stick { display: none; }
+}
+/* 가로: 단추를 막대 오른쪽에, 방향 동그라미를 막대 왼쪽에 나란히 둔다 */
+@media (max-height: 480px) {
+  #hud::after { height: calc(var(--bar) + 24px); } #course { right: calc(var(--edge) + 206px + var(--safe-r)); } #drive { bottom: calc(18px + var(--safe-b)); } #stick { bottom: calc(5px + var(--safe-b)); }
+}
+@media (max-height: 480px) and (pointer: coarse) { #hud:not(:has(#btn-auto[aria-pressed=true])) #course { left: calc(var(--edge) + 98px + var(--safe-l)); } }
+/* 삼성 인터넷: 색이 바뀌지 않게 캔버스에 옮겨 그린 단추와 표시(true-color.ts). 원래의 바탕과 글은 투명하게 둔다 */
+.face { position: absolute; pointer-events: none; max-width: none; } [data-face] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; color: transparent !important; } [data-face] > :not(canvas) { visibility: hidden; }
+.recolors :is(#btn-auto, #btn-speed, #btn-menu, #cert i) { position: relative; } .recolors #btn-map { position: relative; overflow: visible; transition: none; } .recolors #minimap { border-radius: 50%; } .recolors .marks .c::after { display: none; }
+.recolors .marks .c i { position: absolute; left: 0; bottom: -3px; transform: translateX(-50%); width: 13px; height: 19px; border-radius: 2px; background: #c4262f; border: 1.5px solid #fff; border-top: 4px solid #1b2f7e; } .recolors .marks .off i { bottom: 3px; background: #fff; border-color: #c4262f; border-top-color: #1b2f7e; }
+/* 브라우저가 그리는 칸은 어두운 모드에서도 밝은 꼴 */
+.recolors :is(input, select, textarea, summary, progress) { color-scheme: only light; }

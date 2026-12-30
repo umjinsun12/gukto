@@ -1,0 +1,30 @@
+// 같이 달리기 점검 2: 여럿이 모였을 때의 삼각형과 프레임, 다음 노선으로 이어 달릴 때, 1분 넘게 열어 둔 소켓
+//   VITE_TOGETHER_URL=/together 로 빌드한 폴더를 준다: PORT=4181 node scripts/check-together-crowd.mjs <출력 폴더> <dist> [노선] [m]
+import { chromium } from 'playwright-core';
+import { spawn } from 'node:child_process'; import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+import WebSocket from '../server/node_modules/ws/wrapper.mjs';
+const [out = '/tmp/check-together', dist = 'dist', id = 'bukhangang', at = '41600'] = process.argv.slice(2), port = Number(process.env.PORT ?? 4181), url = `http://localhost:${port}`, data = mkdtempSync(join(tmpdir(), 'together-')), wait = (ms) => new Promise((r) => setTimeout(r, ms)); mkdirSync(out, { recursive: true });
+const env = { ...process.env, TOGETHER_PORT: String(port + 10), TOGETHER_DATA: data }, run = (...a) => spawn(process.execPath, a, { env, stdio: ['ignore', 'pipe', 'inherit'] }), up = (c) => new Promise((r) => c.stdout.once('data', r)), S = [run('server/main.mjs'), run('server/local.mjs', String(port), dist)]; process.on('exit', () => { S.forEach((c) => c.kill()); rmSync(data, { recursive: true, force: true }); }); await Promise.all(S.map(up));
+let bad = 0, shut = 0; const ok = (c, m) => { console.log(c ? 'PASS' : 'FAIL', m); if (!c) bad++; }, t0 = Date.now(), bots = [];
+/** 흉내 낸 사람. where() 가 [구간, m, m/s, 방향] 을 돌려주면 2초마다 보낸다 */
+const bot = (name, where) => { const w = new WebSocket(`ws://127.0.0.1:${port}/together/ws`, { origin: url }), k = { w, got: [] }; w.on('open', () => w.send(JSON.stringify({ t: 'hi', name, key: [...crypto.getRandomValues(new Uint8Array(16))].map((v) => v.toString(16).padStart(2, '0')).join('') }))); w.on('message', (d) => k.got.push(JSON.parse(d))); w.on('close', () => shut++); k.timer = setInterval(() => { const q = where(); if (q && w.readyState === 1) w.send(JSON.stringify({ t: 'at', r: q[0], s: q[1], v: q[2], d: q[3] })); }, 2000); bots.push(k); return k; };
+const idle = bot('구경꾼', () => ['saejae', 500, 0, 1]);
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await (await b.newContext({ viewport: { width: 1920, height: 959 } })).newPage(), problems = []; p.setDefaultTimeout(40000);
+p.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text())); p.on('pageerror', (e) => problems.push(String(e))); let socks = 0; p.on('websocket', () => socks++);
+await p.goto(`${url}/?route=${id}`); await p.waitForSelector('#start:enabled'); await p.click('#start'); await p.waitForSelector('.tg-first .tg-go'); await p.click('.tg-first .tg-go'); await p.click('.tg-close');
+// 식생 밀도를 100% 로 묶고 잰다(check-tris-full.mjs 와 같은 방법)
+await p.evaluate((s) => { const g = window.__gukto; Object.defineProperty(g.stats, 'time', { get: () => 0, set() {}, configurable: true }); if (g.tier().detail < 1) g.stage.world.detail(1); return g.jump(s); }, +at); await p.waitForTimeout(2500);
+const top = () => p.evaluate(async () => { const g = window.__gukto; let n = 0, slow = 0; for (let i = 0; i < 40; i++) { const a = performance.now(); await new Promise(requestAnimationFrame); slow = Math.max(slow, performance.now() - a); n = Math.max(n, g.renderer.info.render.triangles); } return { n, slow, d: g.tier().detail }; });
+const s = await p.evaluate(() => window.__gukto.me.s), none = await top(); [[8, 0, 1], [14, 0, 1], [22, 0, 1], [30, 0, -1], [40, 0, 1], [55, 0, 1], [70, 0, 1]].forEach(([d, v, dir], i) => bot(`사람${i + 1}`, () => [id, s + d, v, dir]));
+await p.waitForFunction(() => [...document.querySelectorAll('#tg-tags div')].filter((e) => +e.style.opacity > 0).length >= 4); await p.waitForTimeout(2500); const five = await top(), drawn = await p.evaluate(() => { let n = 0; window.__gukto.scene.traverse((o) => { if (o.name === 'peer') n++; }); return n; });
+ok(drawn === 5, `일곱 사람 가운데 ${drawn}명만 그림`); ok(five.n < 2.85e6 && five.n - none.n < 45e3, `${id} ${at}m 삼각형: 혼자 ${none.n}, 다섯 사람 ${five.n} (늘어난 것 ${five.n - none.n}, 식생 밀도 ${none.d}/${five.d})`); await p.screenshot({ path: `${out}/crowd-다섯사람.png` });
+console.log(`가장 느린 프레임: 혼자 ${none.slow.toFixed(0)}ms, 다섯 사람 ${five.slow.toFixed(0)}ms`);
+await p.close();
+// 아라 끝에서 한강으로 이어 달리기: 소켓은 그대로이고 사람만 바뀐다
+const q = await b.newPage(); q.setDefaultTimeout(40000); q.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text())); let qs = 0, qc = 0; q.on('websocket', (w) => { qs++; w.on('close', () => qc++); });
+await q.goto(`${url}/?route=ara`); await q.waitForSelector('#start:enabled'); await q.click('#start'); await q.waitForSelector('.tg-first .tg-go'); await q.click('.tg-first .tg-go'); bot('한강 사람', () => ['hangang', 60, 0, 1]); bot('아라 사람', () => ['ara', 20300, 0, 1]);
+await q.evaluate(() => { const g = window.__gukto; return g.jump(g.route.length - 60).then(() => g.ride.setAuto(g.me, true)); }); await q.waitForFunction(() => document.querySelector('.tg-people')?.textContent.includes('아라 사람')); await q.waitForSelector('#next:not([hidden])'); await q.screenshot({ path: `${out}/crowd-이어달리기.png` }); await q.click('#next .go');
+await q.waitForFunction(() => new URL(location.href).searchParams.get('route') === 'hangang'); await q.waitForFunction(() => { const t = document.querySelector('.tg-people')?.textContent; return t.includes('한강 사람') && !t.includes('아라 사람'); }); ok(qs === 1 && qc === 0, '이어 달려도 연결은 하나 그대로이고 사람은 새 노선의 것으로 바뀜'); await q.waitForTimeout(1500); await q.screenshot({ path: `${out}/crowd-한강.png` });
+await q.goBack(); await q.waitForSelector('#home:not([hidden])'); await q.waitForTimeout(500); ok(qc === 1, '달리기를 나가면 연결을 끊음'); await b.close();
+await wait(Math.max(0, 75e3 - (Date.now() - t0))); idle.w.send(JSON.stringify({ t: 'say', m: '아직 이어져 있습니다' })); await wait(300); ok(idle.w.readyState === 1 && shut === 0 && idle.got.some((m) => m.t === 'say'), `이음매를 거친 소켓이 ${Math.round((Date.now() - t0) / 1000)}초 뒤에도 살아 있음`);
+ok(!problems.length, `콘솔 오류 ${problems.length} ${problems.slice(0, 3)}`); process.exit(bad ? 1 : 0);

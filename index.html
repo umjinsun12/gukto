@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko" style="color-scheme: only light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16283a" />
+  <!-- 늘 밝은 색으로 보인다. 크롬은 only light 를 보고 색을 뒤집지 않는다. 삼성 인터넷의 공식 문서에는 기본 설정에서 색 뒤집기를 막는 선언이 없다. 실험실 기능을 켠 경우에만 light dark 라고 적은 페이지의 색을 그대로 쓴다고 해서, 어두울 때도 같은 밝은 색을 적어 둔다 -->
+  <meta name="color-scheme" content="light dark" />
+  <style>:root { color-scheme: only light; background: #fff; } @media (prefers-color-scheme: dark) { :root { color-scheme: only light; background: #fff; } }</style>
+  <!-- 삼성 인터넷은 only light 를 따르지 않았다. 공식 글(2020-12-15)은 어두운 모드를 지원한다고 알린 쪽에만 색을 바꾸지 않는다고 하므로, 삼성 인터넷에서만 둘 다 지원한다고 알린다. 색은 모두 스스로 정해 두어 어두울 때도 같은 밝은 색이다 -->
+  <script>if (/SamsungBrowser/i.test(navigator.userAgent)) document.documentElement.style.colorScheme = 'light dark';</script>
+  <meta name="description" content="국토종주를 떠나기 전에 거리와 시간을 계산하고, 아라, 한강, 남한강 자전거길을 3D로 미리 달려 봅니다." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5fa8'/%3E%3Cpath d='M5 21c6 0 6-10 12-10s5 6 10 6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='17' cy='11' r='3' fill='%23f2b632'/%3E%3C/svg%3E" />
+  <title>국토종주 미리 달리기 · 계획과 3D 체험</title>
+</head>
+<body>
+  <canvas id="view" aria-label="3D 자전거길 화면"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="cert-label" aria-hidden="true"><div style="opacity:0"><b></b></div></div>
+  <div id="fade" aria-hidden="true"></div>
+
+  <div id="hud" hidden>
+    <div id="now"><p id="speed"><b>0</b><span>km/h</span></p><p id="ele">고도 0m</p><p id="grade"><i aria-hidden="true"></i><span>경사 0%</span></p><p id="climb" role="status" hidden></p></div>
+
+    <div id="corner">
+      <button type="button" id="btn-map" aria-label="가까운 지점 설명 보기"><canvas id="minimap" width="320" height="320" role="img" aria-label="주변 지도"></canvas></button>
+      <button type="button" id="btn-menu" aria-label="메뉴" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+
+    <section id="menu" aria-label="메뉴" hidden>
+      <h2>바로가기</h2>
+      <div id="places"></div>
+      <label class="check"><input type="checkbox" id="peaks" /> 산 이름 표시</label>
+      <p id="trip"><span><b id="t-dist"></b> 달림, <b id="t-time"></b></span><button type="button" id="t-reset">초기화</button></p>
+      <button type="button" id="btn-routes">다른 노선 고르기</button>
+      <div class="links">
+        <button type="button" class="open-stamps">도장 수첩</button>
+        <button type="button" class="open-plan">종주 계획</button>
+        <button type="button" class="open-help">조작법</button>
+        <button type="button" class="open-credit">자료 출처</button>
+      </div>
+    </section>
+
+    <section id="card" aria-live="polite" hidden>
+      <h2></h2><p class="text"></p><p class="approx"></p><div class="pics"></div>
+      <button type="button" class="close" aria-label="설명 닫기">닫기</button>
+    </section>
+
+    <div id="stick" aria-label="방향 조작"><i></i></div>
+    <p id="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a><span id="sat"></span></p>
+    <p id="toast" role="status"></p>
+  </div>
+
+  <main id="home">
+    <div class="m-stage"><h1>국토종주 미리 달리기</h1><div class="m-map"></div></div>
+    <div class="m-side">
+      <div class="m-list">
+        <h2 tabindex="-1">어느 길을 달릴까요</h2>
+        <div class="m-routes" role="group" aria-label="노선"></div>
+        <div class="m-links"><button type="button" class="m-common" data-id="common">떠나기 전에</button><button type="button" class="open-plan">종주 계획</button><button type="button" class="open-help">조작법</button><button type="button" class="open-credit">자료 출처</button></div>
+      </div>
+      <section class="m-detail" aria-label="고른 노선" aria-live="off"></section>
+    </div>
+  </main>
+
+  <section id="planner" aria-label="국토종주 계획" hidden></section>
+
+  <dialog id="dlg-help"><h2>조작법</h2>
+    <dl class="desk"><dt>W 또는 ↑</dt><dd>달리기</dd><dt>S 또는 ↓</dt><dd>멈추기, 뒤로 가기</dd><dt>A D 또는 ← →</dt><dd>방향 바꾸기</dd><dt>Shift</dt><dd>빠르게 달리기</dd><dt>− 와 +</dt><dd>평지 속도 1km/h씩, Shift와 함께 누르면 5km/h씩</dd><dt>E</dt><dd>자동 주행 켜기, 끄기</dd><dt>[ 와 ]</dt><dd>자동 주행 중 빨리 감기 배속 낮추기, 높이기</dd><dt>마우스 끌기</dt><dd>둘러보기</dd><dt>마우스 휠</dt><dd>가까이, 멀리</dd><dt>1~9</dt><dd>지점 바로가기</dd><dt>아래 막대 누르기</dt><dd>가까운 지점의 이름과 거리</dd><dt>작은 지도 누르기</dt><dd>가까운 지점의 설명과 실제 사진</dd></dl>
+    <dl class="touch"><dt>왼쪽 동그라미</dt><dd>위로 밀면 달리고, 옆으로 밀면 방향을 바꿉니다. 끝까지 밀면 빨라집니다.</dd><dt>화면 밀기</dt><dd>둘러보기</dd><dt>두 손가락</dt><dd>가까이, 멀리</dd><dt>평지 속도 − +</dt><dd>1km/h씩 바뀝니다. 누르고 있으면 5km/h씩 바뀝니다</dd><dt>자동 주행</dt><dd>켜면 빨리 감기 배속을 고를 수 있습니다</dd><dt>아래 막대</dt><dd>누르면 가까운 지점의 이름과 거리가 나옵니다</dd><dt>작은 지도</dt><dd>누르면 가까운 지점의 설명과 실제 사진이 나옵니다</dd></dl>
+    <p class="note">평지 속도는 바람 없는 평지에서의 속도입니다. 오르막에서는 느려지고 내리막에서는 빨라집니다. 아주 급한 오르막은 내려서 끌고 걷습니다. 빨리 감기는 시간만 빨리 감고 속도와 소요 시간은 바꾸지 않습니다. 지점 바로가기로 건너뛴 거리는 기록에 넣지 않습니다.</p>
+    <form method="dialog"><button>닫기</button></form></dialog>
+
+  <dialog id="dlg-photo" aria-label="실제 사진">
+    <h2></h2><img alt="" /><p class="note"></p><p class="by"></p>
+    <div class="nav"><button type="button" class="prev">이전</button><span class="count"></span><button type="button" class="next">다음</button></div>
+    <form method="dialog"><button>닫기</button></form></dialog>
+
+  <dialog id="dlg-credit"><h2>자료 출처와 이용 조건</h2>
+    <h3>실제 자료</h3>
+    <ul>
+      <li>자전거길, 도로, 철도, 강, 숲, 건물 윤곽: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>. 이 사이트의 가공 자료도 같은 조건으로 쓸 수 있습니다. <span id="osm-date"></span></li>
+      <li>시작 화면의 한반도 윤곽: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> 1:10m, 공공 영역. 점의 수를 줄였습니다.</li>
+      <li>지형 고도: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Mapzen). SRTM, GMTED2010 terrain data courtesy of the U.S. Geological Survey. ETOPO1: U.S. National Oceanic and Atmospheric Administration. 한강 구간: Copernicus DEM GLO-30. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</li>
+ GMTED2010 terrain data courtesy of the U.S. Geological Survey. ETOPO1: U.S. National Oceanic and Atmospheric Administration.</li>
+      <li>북한강과 새재, 남한강 54.6~55.7km 풀 언덕의 지형 고도: <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM GLO-30</a>. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. 나무와 건물 높이를 덜어 내고 다듬었습니다.</li>
+      <li>남한강 68.75km 뒤의 고도: <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM GLO-30</a>. produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</li>
+      <li>땅의 색과 숲 범위: Copernicus Sentinel-2 L2A 위성 영상, 해상도 10m. 남한강과 북한강 2025-07-10, 2025-11-12, 새재 2025-11-19, 2025-11-22, 2025-07-10, 2026-09-08, 아라 2025-07-10, 2025-10-28, 2026-02-25, 한강 2025-07-10 촬영. Contains modified Copernicus Sentinel data [2025, 2026]. 색 밝기를 조절했습니다.</li>
+      <li>나무 높이: <a href="https://registry.opendata.aws/dataforgood-fb-forestsv2/" target="_blank" rel="noopener">Canopy Height Maps v2</a>, © Meta, World Resources Institute, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>. 2019년 2월 영상에서 잰 값을 노선 둘레만 잘라 5m 칸으로 줄였습니다.</li>
+      <li>남한강, 북한강, 새재 산비탈의 숲 범위: <a href="https://esa-worldcover.org/" target="_blank" rel="noopener">ESA WorldCover</a> 10m 2021 v200, © ESA WorldCover project, <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" target="_blank" rel="noopener">CC BY 4.0</a>. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. 노선 둘레에서 숲이 빠진 곳만 골라 15m 칸으로 줄였습니다.</li>
+      <li>종주 계획의 노선좌표, 인증센터: 공공데이터포털의 <a href="https://www.data.go.kr/data/3038533/fileData.do" target="_blank" rel="noopener">행정안전부</a>, <a href="https://www.data.go.kr/data/15006196/fileData.do" target="_blank" rel="noopener">한국수자원공사</a> 자료. 계산 방식은 종주 계획 화면 아래에 있습니다.</li>
+      <li>잎, 풀, 땅, 하늘 사진: Poly Haven, ambientCG (CC0)</li>
+      <li>사람 모형: Microsoft Rocketbox, © 2020 Microsoft, <a href="licenses/rocketbox-MIT.txt" target="_blank" rel="noopener">MIT 이용 허락</a>. 옷과 헬멧을 바꿨습니다.</li>
+      <li>글꼴: IBM Plex Sans KR, SIL OFL 1.1</li>
+    </ul>
+    <h3>현장 사진</h3>
+    <p class="note">위키미디어 공용의 사진입니다. 크기와 파일 형식만 바꿨고, 사진마다 적힌 조건으로 다시 쓸 수 있습니다. 북한강철교, 운길산역, 양수역 모형은 이 사진을 보고 만들었습니다. 능내역은 <a href="https://gnews.gg.go.kr/news/news_detail.do?number=202610062225346015C094&s_code=C094" target="_blank" rel="noopener">경기도 기사(2026-10, 최병용 기자)</a>, 북한강철교 트러스는 <a href="https://english1.visitkorea.or.kr/enu/nphotogallery/photo.kto?func_name=photo_view&newphotoDTO.photo_code=3211041202206020k&newphotoDTO.searchWord=&newphotoDTO.sub_menu=new" target="_blank" rel="noopener">한국관광공사 이범수 사진(2022)</a>도 참고했습니다(둘 다 공공누리 1유형). 길 폭, 난간, 가로등, 철교 치수는 <a href="https://www.korea.kr/goNews/resources/attaches/2011.02/24/11054c180febbeeafd834f3c465a3f48.pdf" target="_blank" rel="noopener">행정안전부 2011년 2월 보도자료</a>를 따랐습니다. 이 사진과 도면은 싣지 않았습니다.</p>
+    <ul id="photo-credit"></ul>
+    <details><summary>실제와 다른 부분</summary>
+    <ul>
+      <li>길가 시설과 건물의 배치와 모양은 공개 지도와 여러 참고 자료를 눈으로 보고 새로 만들었습니다. 오래된 모습이 섞여 있어 지금과 다를 수 있고, 자료에 보이지 않는 곳은 앞뒤를 이어 어림했습니다.</li>
+      <li>한강 끝에서 팔당대교로 올라가는 비탈은 어림입니다.</li>
+      <li>길가의 높은 건물은 지도의 윤곽에 참고 자료를 보고 어림한 높이와 색을 입혔습니다. 자동차, 사람, 차량 번호판은 그리지 않았습니다.</li>
+      <li>역과 다리 모형은 2009~2026년 사진을 보고 어림한 것이라 지금 모습, 실제 치수와 다를 수 있습니다. 인증센터 부스는 2025년 사진을 보고 만들었고 치수는 어림입니다. 밝은광장의 둥근 바닥과 쉼터, 옛 선로와 객차의 자리는 추정했습니다.</li>
+      <li>땅의 색은 2025년 11월 12일 하루의 모습입니다. 한 점이 10m라 가까이에서는 흐릿합니다.</li>
+      <li>노선에서 520m 안의 나무는 2019년에 잰 높이와 빈 곳을 따랐지만 줄기 자리와 수종은 어림입니다. 풀, 낙엽, 가드레일, 전봇대, 논밭 이랑, 건물 색, 열차 운행은 만들어 넣은 것입니다. 숲의 범위와 침엽수 구역은 위성 영상으로 가렸고 수종은 가까운 산의 식물 조사 논문을 참고해 어림한 비율로 섞었습니다. 층수 자료가 없는 건물의 높이는 추정했습니다.</li>
+      <li>길 높이는 고도 자료를 고르게 다듬은 값이고, 수면은 노선마다 한 높이로 고정했습니다(남한강 구간은 해발 25m). 북한강은 댐마다 물 높이가 달라 25~71.3m로 나눴고, 청평호와 의암호 사이의 중간 높이는 어림입니다. 북한강은 댐마다 물 높이가 달라 25~71.3m로 나눴고, 청평호와 의암호 사이의 중간 높이는 어림입니다.</li>
+      <li>남한강 구간의 길 폭 4.5m, 보행로, 난간 모양, 가로등, 철교 난간과 유리 바닥은 2011년 설계 기준이라 지금과 다를 수 있습니다. 난간과 가로등이 선 자리는 추정입니다.</li>
+    </ul></details>
+    <form method="dialog"><button>닫기</button></form></dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

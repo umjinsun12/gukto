@@ -1,0 +1,1006 @@
+{
+ "note": "도장을 바꾸려면 이 폴더의 그림과 아래 file, kind, title, page, image, got, terms 를 고친다. kind 가 own 이면 실제 도장이 아니다. id 는 src/sections/cert-centers.ts 와 같다.",
+ "terms": {
+  "bike-go-kr": {
+   "holder": "행정안전부 자전거행복나눔",
+   "status": "프로젝트 주인의 결정으로 공개",
+   "footer": "COPYRIGHT @ 행정안전부 ALL RIGHT RESRVED.",
+   "url": "https://www.bike.go.kr/content.do?key=2008264401378",
+   "clause": "이용약관 제15조 3항: 회원은 본 시스템의 서비스를 이용하여 얻은 정보를 본 시스템의 사전승낙 없이 복사, 복제, 변경, 번역, 출판, 방송 기타의 방법으로 사용하거나 이를 타인에게 제공할 수 없습니다.",
+   "license": "공공누리 표시 없음",
+   "use": "2026-12-28 프로젝트 주인이 사용 제한이 없다는 법령을 확인했다고 하고 공개를 결정함. 법령 이름은 기록되지 않았고, 작업자가 따로 확인하지 않음.",
+   "edit": "흰 바탕을 투명하게 바꾼 것 외에는 고치지 않음"
+  },
+  "own": {
+   "holder": "이 사이트",
+   "status": "사용 가능",
+   "reason": "원본 그림이 robots.txt 가 막은 /fileManager/ 에 있어 받지 않았다. 실제 도장 모양을 흉내 내지 않았다."
+  }
+ },
+ "routes": [
+  {
+   "id": "ara",
+   "name": "아라 자전거길",
+   "stamps": [
+    "seohae",
+    "hangang-gate"
+   ]
+  },
+  {
+   "id": "hangang",
+   "name": "한강종주 자전거길",
+   "stamps": [
+    "yeouido",
+    "ttukseom",
+    "gwangnaru",
+    "chungju-dam"
+   ]
+  },
+  {
+   "id": "namhangang",
+   "name": "남한강 자전거길",
+   "stamps": [
+    "neungnae",
+    "yangpyeong",
+    "ipobo",
+    "yeojubo",
+    "gangcheonbo",
+    "binaeseom",
+    "tangeumdae"
+   ]
+  },
+  {
+   "id": "bukhangang",
+   "name": "북한강 자전거길",
+   "stamps": [
+    "balgeun",
+    "saeteo",
+    "gyeonggang",
+    "sinmae"
+   ]
+  },
+  {
+   "id": "saejae",
+   "name": "새재 자전거길",
+   "stamps": [
+    "tangeumdae",
+    "suanbo",
+    "ihwaryeong",
+    "buljeong",
+    "sangpunggyo"
+   ]
+  },
+  {
+   "id": "nakdonggang",
+   "name": "낙동강 자전거길",
+   "stamps": [
+    "andong-dam",
+    "sangpunggyo",
+    "sangjubo",
+    "nakdanbo",
+    "gumibo",
+    "chilgokbo",
+    "gangjeong",
+    "dalseongbo",
+    "hapcheon",
+    "changnyeong",
+    "yangsan",
+    "nakdonggang-estuary"
+   ]
+  },
+  {
+   "id": "geumgang",
+   "name": "금강 자전거길",
+   "stamps": [
+    "daecheong-dam",
+    "sejongbo",
+    "gongjubo",
+    "baekjebo",
+    "seongdang",
+    "geumgang-estuary"
+   ]
+  },
+  {
+   "id": "yeongsangang",
+   "name": "영산강 자전거길",
+   "stamps": [
+    "damyang-dam",
+    "metasequoia",
+    "damyang-bamboo",
+    "seungchonbo",
+    "juksanbo",
+    "neureoji",
+    "yeongsangang-estuary"
+   ]
+  },
+  {
+   "id": "seomjingang",
+   "name": "섬진강 자전거길",
+   "stamps": [
+    "seomjingang-dam",
+    "janggunmok",
+    "hyangga",
+    "hoengtanjeong",
+    "saseongam",
+    "namdo",
+    "maehwa",
+    "baealdo"
+   ]
+  },
+  {
+   "id": "ocheon",
+   "name": "오천 자전거길",
+   "stamps": [
+    "haengchon",
+    "goegang",
+    "baengno",
+    "musimcheon",
+    "hapgang"
+   ]
+  },
+  {
+   "id": "donghae-gangwon",
+   "name": "동해안 자전거길(강원)",
+   "stamps": [
+    "tongil",
+    "bukcheon",
+    "bongpo",
+    "yeonggeumjeong",
+    "dongho",
+    "jigyeong",
+    "gyeongpo",
+    "jeongdongjin",
+    "mangsang",
+    "chuam",
+    "hanjae",
+    "imwon"
+   ]
+  },
+  {
+   "id": "donghae-gyeongbuk",
+   "name": "동해안 자전거길(경북)",
+   "stamps": [
+    "euneo",
+    "mangyang",
+    "wolsongjeong",
+    "goraebul",
+    "haemaji"
+   ]
+  },
+  {
+   "id": "jeju",
+   "name": "제주환상 자전거길",
+   "stamps": [
+    "yongduam",
+    "darak",
+    "haegeoreum",
+    "songaksan",
+    "beophwan",
+    "soesokkak",
+    "pyoseon",
+    "seongsan",
+    "gimnyeong",
+    "hamdeok"
+   ]
+  }
+ ],
+ "stamps": {
+  "seohae": {
+   "name": "아라서해갑문",
+   "file": "seohae.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"아라서해갑문\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img01.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "hangang-gate": {
+   "name": "아라한강갑문",
+   "file": "hangang-gate.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"아라한강갑문\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img02.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "yeouido": {
+   "name": "여의도",
+   "file": "yeouido.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"여의도\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img03.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "ttukseom": {
+   "name": "뚝섬전망콤플렉스",
+   "file": "ttukseom.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"뚝섬전망콤플렉스\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img04.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gwangnaru": {
+   "name": "광나루자전거공원",
+   "file": "gwangnaru.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"광나루자전거공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img05.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "chungju-dam": {
+   "name": "충주댐",
+   "file": "chungju-dam.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"충주댐\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img06.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "neungnae": {
+   "name": "능내역",
+   "file": "neungnae.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"능내역\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img07.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "yangpyeong": {
+   "name": "양평자전거쉼터",
+   "file": "yangpyeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"양평자전거쉼터\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img08.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "ipobo": {
+   "name": "이포보",
+   "file": "ipobo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"이포보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img09.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "yeojubo": {
+   "name": "여주보",
+   "file": "yeojubo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"여주보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img10.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gangcheonbo": {
+   "name": "강천보",
+   "file": "gangcheonbo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"강천보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img11.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "binaeseom": {
+   "name": "비내섬",
+   "file": "binaeseom.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"비내섬\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img12.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "tangeumdae": {
+   "name": "충주탄금대",
+   "file": "tangeumdae.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"충주탄금대\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img13.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "balgeun": {
+   "name": "밝은광장",
+   "file": "balgeun.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"밝은광장\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img14.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "saeteo": {
+   "name": "샛터삼거리",
+   "file": "saeteo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"샛터삼거리\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img15.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gyeonggang": {
+   "name": "경강교",
+   "file": "gyeonggang.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"경강교\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img16.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "sinmae": {
+   "name": "신매대교",
+   "file": "sinmae.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"신매대교\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img17.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "suanbo": {
+   "name": "수안보온천",
+   "file": "suanbo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"수안보온천\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img19.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "ihwaryeong": {
+   "name": "이화령휴게소",
+   "file": "ihwaryeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"이화령휴게소\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img20.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "buljeong": {
+   "name": "문경불정역",
+   "file": "buljeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"문경불정역\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img21.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "sangpunggyo": {
+   "name": "상주상풍교",
+   "file": "sangpunggyo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"상주상풍교\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img24.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "andong-dam": {
+   "name": "안동댐",
+   "file": "andong-dam.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"안동댐\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img23.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "sangjubo": {
+   "name": "상주보",
+   "file": "sangjubo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"상주보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img25.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "nakdanbo": {
+   "name": "낙단보",
+   "file": "nakdanbo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"낙단보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img26.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gumibo": {
+   "name": "구미보",
+   "file": "gumibo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"구미보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img27.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "chilgokbo": {
+   "name": "칠곡보",
+   "file": "chilgokbo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"칠곡보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img28.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gangjeong": {
+   "name": "강정고령보",
+   "file": "gangjeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"강정고령보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img29.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "dalseongbo": {
+   "name": "달성보",
+   "file": "dalseongbo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"달성보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img30.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "hapcheon": {
+   "name": "합천창녕보",
+   "file": "hapcheon.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"합천창녕보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img31.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "changnyeong": {
+   "name": "창녕함안보",
+   "file": "changnyeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"창녕함안보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img32.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "yangsan": {
+   "name": "양산물문화관",
+   "file": "yangsan.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"양산물문화관\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img33.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "nakdonggang-estuary": {
+   "name": "낙동강하굿둑",
+   "file": "nakdonggang-estuary.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"낙동강하굿둑\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img34.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "daecheong-dam": {
+   "name": "대청댐",
+   "file": "daecheong-dam.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"대청댐\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img35.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "sejongbo": {
+   "name": "세종보",
+   "file": "sejongbo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"세종보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img36.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gongjubo": {
+   "name": "공주보",
+   "file": "gongjubo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"공주보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img37.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "baekjebo": {
+   "name": "백제보",
+   "file": "baekjebo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"백제보\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img38.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "seongdang": {
+   "name": "익산성당포구",
+   "file": "seongdang.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"익산성당포구\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img39.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "geumgang-estuary": {
+   "name": "금강하굿둑",
+   "file": "geumgang-estuary.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"금강하굿둑\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img40.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "damyang-dam": {
+   "name": "담양댐",
+   "file": "damyang-dam.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "metasequoia": {
+   "name": "메타세쿼이아길",
+   "file": "metasequoia.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "damyang-bamboo": {
+   "name": "담양대나무숲",
+   "file": "damyang-bamboo.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "seungchonbo": {
+   "name": "승촌보",
+   "file": "seungchonbo.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "juksanbo": {
+   "name": "죽산보",
+   "file": "juksanbo.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "neureoji": {
+   "name": "느러지전망관람대",
+   "file": "neureoji.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "yeongsangang-estuary": {
+   "name": "영산강하굿둑",
+   "file": "yeongsangang-estuary.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "seomjingang-dam": {
+   "name": "섬진강댐",
+   "file": "seomjingang-dam.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"섬진강댐\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img55.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "janggunmok": {
+   "name": "장군목",
+   "file": "janggunmok.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"장군목\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img54.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "hyangga": {
+   "name": "향가유원지",
+   "file": "hyangga.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"향가유원지\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img53.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "hoengtanjeong": {
+   "name": "횡탄정",
+   "file": "hoengtanjeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"횡탄정\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img52.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "saseongam": {
+   "name": "사성암",
+   "file": "saseongam.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"사성암\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img51.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "namdo": {
+   "name": "남도대교",
+   "file": "namdo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"남도대교\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img50.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "maehwa": {
+   "name": "매화마을",
+   "file": "maehwa.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"매화마을\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img49.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "baealdo": {
+   "name": "배알도수변공원",
+   "file": "baealdo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"배알도수변공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img48.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "haengchon": {
+   "name": "행촌교차로",
+   "file": "haengchon.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "goegang": {
+   "name": "괴강교",
+   "file": "goegang.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"괴강교\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img57.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "baengno": {
+   "name": "백로공원",
+   "file": "baengno.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"백로공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img58.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "musimcheon": {
+   "name": "무심천교",
+   "file": "musimcheon.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"무심천교\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img59.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "hapgang": {
+   "name": "합강공원",
+   "file": "hapgang.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"합강공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img60.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "tongil": {
+   "name": "통일전망대",
+   "file": "tongil.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "bukcheon": {
+   "name": "북천철교",
+   "file": "bukcheon.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "bongpo": {
+   "name": "봉포해변",
+   "file": "bongpo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"봉포해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img63.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "yeonggeumjeong": {
+   "name": "영금정",
+   "file": "yeonggeumjeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"영금정\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img64.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "dongho": {
+   "name": "동호해변",
+   "file": "dongho.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"동호해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img65.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "jigyeong": {
+   "name": "지경공원",
+   "file": "jigyeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"지경공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img66.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gyeongpo": {
+   "name": "경포해변",
+   "file": "gyeongpo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"경포해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img67.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "jeongdongjin": {
+   "name": "정동진",
+   "file": "jeongdongjin.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"정동진\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img68.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "mangsang": {
+   "name": "망상해변",
+   "file": "mangsang.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"망상해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img69.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "chuam": {
+   "name": "추암촛대바위",
+   "file": "chuam.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"추암촛대바위\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img70.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "hanjae": {
+   "name": "한재공원",
+   "file": "hanjae.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"한재공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img71.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "imwon": {
+   "name": "임원",
+   "file": "imwon.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"임원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img72.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "euneo": {
+   "name": "울진은어다리",
+   "file": "euneo.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"울진은어다리\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img73.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "mangyang": {
+   "name": "망양휴게소",
+   "file": "mangyang.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"망양휴게소\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img74.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "wolsongjeong": {
+   "name": "월송정",
+   "file": "wolsongjeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"월송정\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img75.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "goraebul": {
+   "name": "고래불해변",
+   "file": "goraebul.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"고래불해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img76.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "haemaji": {
+   "name": "해맞이공원",
+   "file": "haemaji.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"해맞이공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img77.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "yongduam": {
+   "name": "용두암",
+   "file": "yongduam.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"용두암\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img78.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "darak": {
+   "name": "다락쉼터",
+   "file": "darak.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"다락쉼터\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img79.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "haegeoreum": {
+   "name": "해거름마을공원",
+   "file": "haegeoreum.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"해거름마을공원\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img80.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "songaksan": {
+   "name": "송악산",
+   "file": "songaksan.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"송악산\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img81.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "beophwan": {
+   "name": "법환바당",
+   "file": "beophwan.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"법환바당\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img82.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "soesokkak": {
+   "name": "쇠소깍",
+   "file": "soesokkak.svg",
+   "kind": "own",
+   "title": "이름과 노선만 넣은 자체 도장. 실제 도장 아님",
+   "terms": "own"
+  },
+  "pyoseon": {
+   "name": "표선해변",
+   "file": "pyoseon.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"표선해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img83.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "seongsan": {
+   "name": "성산일출봉",
+   "file": "seongsan.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"성산일출봉\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img84.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "gimnyeong": {
+   "name": "김녕성세기해변",
+   "file": "gimnyeong.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"김녕성세기해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img85.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  },
+  "hamdeok": {
+   "name": "함덕서우봉해변",
+   "file": "hamdeok.png",
+   "kind": "official",
+   "title": "자전거행복나눔 인증수첩 안내, 인증센터별 스탬프 \"함덕서우봉해변\"",
+   "page": "https://www.bike.go.kr/content.do?key=2006176999884",
+   "image": "https://www.bike.go.kr/resource/bike/img/content/sub01/stamp_img86.png",
+   "got": "2026-12-25",
+   "terms": "bike-go-kr"
+  }
+ }
+}

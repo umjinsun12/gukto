@@ -1,0 +1,11 @@
+/* 기다리는 막대(ui/loading.ts) */
+#load { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--paper) 84%, transparent); outline: none; touch-action: none; }
+.l-box { width: min(380px, 100%); padding: 22px 22px 20px; background: #fff; border-radius: 12px; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgb(22 40 58 / .16); }
+.l-box h2 { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.l-bar { height: 10px; margin: 16px 0 10px; border-radius: 5px; background: #e3e6e1; overflow: hidden; }
+.l-bar i { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s linear; }
+.l-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; color: var(--mute); } .l-row b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.l-acts { display: flex; gap: 8px; } .l-acts:not(:empty) { margin-top: 16px; }
+.l-acts button { flex: 1; min-height: 46px; border-radius: 8px; font-weight: 600; font-size: 16px; border: 1px solid var(--line); } .l-acts button:first-child { background: var(--sun); border-color: var(--sun); font-weight: 700; }
+#load.failed .l-bar i { background: #b9bfbd; } #load.failed .l-row { color: var(--ink); } #load.failed .l-row b { display: none; }
+@media (prefers-reduced-motion: reduce) { .l-bar i { transition: none; } }
